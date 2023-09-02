@@ -8,7 +8,14 @@ Auth::routes(['register' => false]);
 
 Route::get('/HasUser',[App\Http\Controllers\UserController::class,'getAuth']);
 Route::post('/GetTodaySchedule',[App\Http\Controllers\ScheduleController::class,'GetTodaySchedule']);
+Route::post('/CreateNewLink',[App\Http\Controllers\UseLinkController::class,'CreateNewLink']);
+Route::post('/FindLink',[App\Http\Controllers\UseLinkController::class,'FindLink']);
+Route::post('/DeleteLink',[App\Http\Controllers\UseLinkController::class,'DeleteLink']);
+Route::post('/UpdateLink',[App\Http\Controllers\UseLinkController::class,'UpdateLink']);
+
+
 Route::get('/GetSchedule',[App\Http\Controllers\ScheduleController::class,'GetSchedule']);
+Route::get('/UsefullLinkGet',[App\Http\Controllers\UseLinkController::class,'GetUsefullLinks']);
 
 
 

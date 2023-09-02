@@ -19,7 +19,8 @@ return new class extends Migration
             $table->string('location')->default('-');
             $table->string('link_location')->nullable();
             $table->string('teacher')->default('-');
-            $table->timestamps();
+            $table->timestamp('created_at')->useCurrent();
+            $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });
     }
 

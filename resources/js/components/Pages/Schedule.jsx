@@ -37,7 +37,7 @@ function Schedule(props) {
     return (
         <div>
             {Data!== null ?
-                <div >
+                <div>
 
                     {Data.map(r=><div key={r.indexOf(Data)}>
                         <h1>{ r[0].date_of_lesson}</h1>

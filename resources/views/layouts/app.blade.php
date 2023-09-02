@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>ВМК Дневник</title>
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
@@ -21,5 +21,9 @@
         <main >
             <div id="main"></div>
         </main>
+        <script
+            src="https://widget.cloudinary.com/v2.0/global/all.js"
+            type="text/javascript"
+        ></script>
 </body>
 </html>

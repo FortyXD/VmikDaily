@@ -2,7 +2,9 @@ import React from 'react';
 
 function Homework(props) {
     return (
-        <div></div>
+        <div>
+
+        </div>
     );
 }
 

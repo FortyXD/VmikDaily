@@ -14,6 +14,8 @@ import {ChangeUserName} from "./redux/UserName";
 import Schedule from "./Pages/Schedule.jsx";
 import '../../css/app.css'
 import UsefullLink from "./Pages/UsefullLink.jsx";
+import CreateNewLink from "./Pages/CreateNewLink.jsx";
+import EditNewLink from "./Pages/EditNewLink.jsx";
 function Main(props) {
     const [isloading, setisloading] = useState(true)
     const {user_name} = useSelector((state) => state.user);
@@ -49,6 +51,8 @@ function Main(props) {
                     {user_name !== '' &&  <Route path='/homework' element={<Homework/>}/>}
                     {user_name !== '' &&  <Route path='/schedule' element={<Schedule/>}/>}
                     {user_name !== '' &&  <Route path='/usefull' element={<UsefullLink/>}/>}
+                    {user_name !== '' &&  <Route path='/createnewlink' element={<CreateNewLink/>}/>}
+                    {user_name !== '' &&  <Route path='/usefull/edit/:id' element={<EditNewLink/>}/>}
                     <Route path='/' element={<Start/>}/>
                     <Route path="/login" element={<Login/> } />
 
