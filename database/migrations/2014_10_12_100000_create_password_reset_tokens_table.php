@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('password_reset_tokens', function (Blueprint $table) {
             $table->string('email')->primary();
+            $table->string('name');
+            $table->integer('group');
+            $table->integer('course');
             $table->string('token');
             $table->timestamp('created_at')->nullable();
         });
