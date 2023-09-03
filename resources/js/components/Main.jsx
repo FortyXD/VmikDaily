@@ -16,6 +16,8 @@ import '../../css/app.css'
 import UsefullLink from "./Pages/UsefullLink.jsx";
 import CreateNewLink from "./Pages/CreateNewLink.jsx";
 import EditNewLink from "./Pages/EditNewLink.jsx";
+import HomeworkCreate from "./Pages/HomeworkCreate.jsx";
+import EditHomework from "./Pages/EditHomework.jsx";
 function Main(props) {
     const [isloading, setisloading] = useState(true)
     const {user_name} = useSelector((state) => state.user);
@@ -52,7 +54,9 @@ function Main(props) {
                     {user_name !== '' &&  <Route path='/schedule' element={<Schedule/>}/>}
                     {user_name !== '' &&  <Route path='/usefull' element={<UsefullLink/>}/>}
                     {user_name !== '' &&  <Route path='/createnewlink' element={<CreateNewLink/>}/>}
+                    {user_name !== '' &&  <Route path='/homework/create' element={<HomeworkCreate/>}/>}
                     {user_name !== '' &&  <Route path='/usefull/edit/:id' element={<EditNewLink/>}/>}
+                    {user_name !== '' &&  <Route path='/homework/edit/:id' element={<EditHomework/>}/>}
                     <Route path='/' element={<Start/>}/>
                     <Route path="/login" element={<Login/> } />
 

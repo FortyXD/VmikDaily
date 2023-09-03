@@ -45,10 +45,10 @@ function Schedule(props) {
                         <table className="table table-striped">
                             <thead>
                             <tr>
-                                <th scope="col">начало</th>
+                                <th scope="col">Начало</th>
                                 <th scope="col">Название</th>
                                 <th scope="col">Учитель</th>
-                                <th scope="col">где находиться</th>
+                                <th scope="col">Кабинет</th>
                             </tr>
                             </thead>
                             <tbody>

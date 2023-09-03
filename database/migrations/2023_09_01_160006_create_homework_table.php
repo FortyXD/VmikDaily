@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('body');
             $table->date('last_day');
+            $table->string('link')->nullable();
             $table->timestamp('created_at')->useCurrent();
             $table->timestamp('updated_at')->useCurrent()->useCurrentOnUpdate();
         });

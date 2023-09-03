@@ -14,7 +14,6 @@ function Start(props) {
                 <div>
                     <h1>Здравствуйте, {user_name}</h1>
                     <ScheduleNow/>
-                    <h1>Домашняя работа</h1>
                 </div>}
 
         </div>

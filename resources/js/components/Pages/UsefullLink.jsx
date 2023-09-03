@@ -33,7 +33,10 @@ goto()
 
                     <Accordion title={o.name} >
                             {o.body}
+
                             <ImageSaw Photolink={o.link}/>
+
+
                         {o.link_1!=null || o.link_2!=null?<div className='my-2'>
                             Приложенные файлы
                             <div className='w-100 d-flex  align-items-center my-3'>
@@ -52,10 +55,14 @@ goto()
                                     </div>
                                 </a>:''}
                             </div>
+
+                        </div>:''}
+
+                        <div>
                             <button className={'btn btn-danger'} onClick={()=>{
                                 navigate('/usefull/edit/'+o.id)
                             }}>Изменить</button>
-                        </div>:''}
+                        </div>
 
 
                     </Accordion>
