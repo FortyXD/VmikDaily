@@ -9,22 +9,7 @@ function Schedule(props) {
         temp.forEach(r=>{
             r[0].date_of_lesson = arr[r[0].date_of_lesson-1]
 
-            r.forEach(res => {
 
-                switch (res.lesson_number){
-                    case 1: res.lesson_number = '8:45'
-                        break
-                    case 2: res.lesson_number = '10:30'
-                        break
-                    case 3: res.lesson_number = '12:50'
-                        break
-                    case 4: res.lesson_number = '15:00'
-                        break
-                    case 5: res.lesson_number = '16:20'
-                        break
-
-                }
-            })
 
         })
         console.log(temp)
@@ -54,7 +39,7 @@ function Schedule(props) {
                             <tbody>
                             {r.map((res)=>
                                 <tr key={res.id}>
-                                    <th scope="row">{res.lesson_number}</th>
+                                    <th scope="row">{res.start_end}</th>
                                     <td>{res.name}</td>
                                     <td>{res.teacher}</td>
                                     <td>{res.location}</td>

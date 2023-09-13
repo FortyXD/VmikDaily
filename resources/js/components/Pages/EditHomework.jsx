@@ -11,6 +11,8 @@ function EditHomework(props) {
     const [name,Setname] = useState('');
     const [body,Setbody] = useState('');
     const  [Link,SetLink] = useState('');
+    const [Link1,SetLink1] = useState('');
+    const [Link2,SetLink2] = useState('');
     const [startDate, setStartDate] = useState(new Date());
 
    async function findData() {
@@ -19,7 +21,9 @@ function EditHomework(props) {
        })).data
        Setname(data.name)
        Setbody(data.body)
+       SetLink1(data.link_1)
        SetLink(data.link)
+       SetLink2(data.link_2)
        setStartDate(new Date(data.last_day))
 
    }
@@ -33,6 +37,8 @@ function EditHomework(props) {
             name:name,
             body:body,
             Link:Link,
+            Link1:Link1,
+            Link2:Link2,
             date: startDate.getFullYear() + '-'+ (startDate.getMonth()+1) + '-' + startDate.getDate()
         })
         navigate('/homework')
@@ -65,6 +71,18 @@ function EditHomework(props) {
 
 
                 <UploadPhoto SetLink={SetLink} />
+
+                <div className="mb-3">
+                    <label  className="form-label">Ссылка 1</label>
+                    <input type="text" value={Link1} onChange={event => SetLink1(event.target.value)} className="form-control"/>
+
+                </div>
+
+                <div className="mb-3">
+                    <label  className="form-label">Ссылка 2</label>
+                    <input type="text" value={Link2} onChange={event => SetLink2(event.target.value)} className="form-control"/>
+                </div>
+
 
                 <button type="submit" onClick={()=>{
                     Update();

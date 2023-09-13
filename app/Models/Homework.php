@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class Homework extends Model
 {
     use HasFactory;
-    protected $fillable = ['id_creator','name','body','last_day','link'];
+    protected $fillable = ['id_creator','name','body','last_day','link','link_1','link_2'];
 }

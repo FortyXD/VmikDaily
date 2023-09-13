@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('schedules', function (Blueprint $table) {
             $table->id();
             $table->integer('date_of_lesson');
+            $table->string('start_end');
             $table->integer('lesson_number');
             $table->string('name');
             $table->string('location')->default('-');

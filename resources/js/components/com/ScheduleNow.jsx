@@ -8,21 +8,6 @@ function ScheduleNow(props) {
         let temp =  (await axios.post('/GetTodaySchedule', {
             date: date.getDay()
         })).data
-        temp.forEach(r=>{
-            switch (r.lesson_number){
-                case 1: r.lesson_number = '8:45'
-                    break
-                case 2: r.lesson_number = '10:30'
-                    break
-                case 3: r.lesson_number = '12:50'
-                    break
-                case 4: r.lesson_number = '15:00'
-                    break
-                case 5: r.lesson_number = '16:20'
-                    break
-
-            }
-        })
         setData(temp)
     }
 
@@ -45,7 +30,7 @@ function ScheduleNow(props) {
                     <tbody>
                     {data.map((r)=>
                         <tr key={r.id}>
-                            <th scope="row">{r.lesson_number}</th>
+                            <th scope="row">{r.start_end}</th>
                             <td>{r.name}</td>
                             <td>{r.teacher}</td>
                             <td>{r.location}</td>

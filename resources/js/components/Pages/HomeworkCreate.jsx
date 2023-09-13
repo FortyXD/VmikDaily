@@ -11,6 +11,8 @@ function HomeworkCreate() {
     const [body,Setbody] = useState('');
     const  [Link,SetLink] = useState('');
     const navigate = useNavigate();
+    const [Link1,SetLink1] = useState('');
+    const [Link2,SetLink2] = useState('');
     const [startDate, setStartDate] = useState(new Date());
 
     function Create() {
@@ -20,6 +22,8 @@ function HomeworkCreate() {
             name:name,
             body:body,
             Link:Link,
+            Link1:Link1,
+            Link2:Link2,
             date: startDate.getFullYear() + '-'+ (startDate.getMonth()+1) + '-' + startDate.getDate()
         })
         navigate('/homework')
@@ -45,6 +49,19 @@ function HomeworkCreate() {
 
 
                 <UploadPhoto SetLink={SetLink} />
+
+                <div className="mb-3">
+                    <label  className="form-label">Ссылка 1</label>
+                    <input type="text" value={Link1} onChange={event => SetLink1(event.target.value)} className="form-control"/>
+
+                </div>
+
+                <div className="mb-3">
+                    <label  className="form-label">Ссылка 2</label>
+                    <input type="text" value={Link2} onChange={event => SetLink2(event.target.value)} className="form-control"/>
+                </div>
+
+
 
                 <button type="submit" onClick={()=>{
                     Create();

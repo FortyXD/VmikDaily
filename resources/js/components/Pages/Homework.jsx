@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {useNavigate} from "react-router-dom";
 import axios from "axios";
 import ImageSaw from "../com/ImageSaw.jsx";
+import {Accordion} from "react-bootstrap-accordion";
 
 function Homework(props) {
     const navigate = useNavigate();
@@ -27,17 +28,41 @@ function Homework(props) {
                     <h1>{r[0].last_day}</h1>
 
                     {r.map(o =>
-                        <div key={o.id} className="card">
-                            <div className="card-body">
-                                <h5 className="card-title font-weight-bold">{o.name}</h5>
-                                <p className="card-text">{o.body}</p>
-                                {o.link !== null&& <ImageSaw Photolink={o.link}/>}
+                        <Accordion title={o.name} >
+                            {o.body}
+
+                            <ImageSaw Photolink={o.link}/>
+
+
+                            {o.link_1!=null || o.link_2!=null?<div className='my-2'>
+                                Приложенные файлы
+                                <div className='w-100 d-flex  align-items-center my-3'>
+                                    {o.link_1!=null? <a  href={o.link_1}>
+                                        <div className="card ">
+                                            <div className="card-body  rounded-2 ">
+                                                Ссылка 1
+                                            </div>
+                                        </div>
+                                    </a> :''}
+                                    {o.link_2!=null?  <a href={o.link_2}>
+                                        <div className="card mx-4 ">
+                                            <div className="card-body  rounded-2 ">
+                                                Cылка 2
+                                            </div>
+                                        </div>
+                                    </a>:''}
+                                </div>
+
+                            </div>:''}
+
+                            <div>
                                 <button className={'btn btn-warning'} onClick={()=>{
                                     navigate(('edit/'+o.id))
-                                }}>Edit</button>
+                                }}>изменить</button>
                             </div>
-                        </div>)
-                        }
+
+
+                        </Accordion>)}
 
                 </div>)}
             </div>}
