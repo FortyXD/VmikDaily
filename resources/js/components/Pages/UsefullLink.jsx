@@ -40,7 +40,7 @@ goto()
                         {o.link_1!=null || o.link_2!=null?<div className='my-2'>
                             Приложенные файлы
                             <div className='w-100 d-flex  align-items-center my-3'>
-                                {o.link_1!=null? <a  href={o.link_2}>
+                                {o.link_1!=null? <a  href={o.link_1}>
                                     <div className="card ">
                                         <div className="card-body  rounded-2 ">
                                             Ссылка 1
